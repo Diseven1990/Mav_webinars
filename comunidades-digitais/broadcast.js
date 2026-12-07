@@ -10,7 +10,8 @@ let busy=false;
 async function refresh(){if(!B.s||busy)return;busy=true;try{B.s=await B.c.refresh();slide();await render()}catch(e){console.warn(e)}finally{busy=false}}
 async function render(){const s=B.s,g=H.game(s.active_game);if(s.phase==='lobby'||!g){overlay.classList.add('hidden');return;}
  overlay.classList.remove('hidden');if(s.phase==='playing'){
- overlay.innerHTML=`<div class="eyebrow">${H.escape(g.label)} / PARTICIPAÇÃO ABERTA</div><div class="tv-title">${H.escape(g.title)}</div><div class="tv-sub">${H.escape(g.description)}</div><div class="tv-bottom"><span>RESPONDA NO TELEMÓVEL OU NA JANELA DO JOGO</span><span>CÓDIGO ${H.escape(s.code)} ↗</span></div>`;
+ const joinUrl=new URL('participar.html',location.href);joinUrl.searchParams.set('codigo',s.code);
+ overlay.innerHTML=`<aside class="challenge-qr"><img alt="QR code para participar" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(joinUrl.href)}"><strong>${H.escape(s.code)}</strong><small>PARTICIPE NO TELEMÓVEL</small></aside><div class="eyebrow">${H.escape(g.label)} / PARTICIPAÇÃO ABERTA</div><div class="tv-title">${H.escape(g.title)}</div><div class="tv-sub">${H.escape(g.description)}</div><div class="tv-bottom"><span>RESPONDA NO TELEMÓVEL OU NA JANELA DO JOGO</span><span>CÓDIGO ${H.escape(s.code)} ↗</span></div>`;
  return;
  }
  let stats=null;try{stats=await B.c.stats(g.id)}catch(e){console.warn('Sem estatísticas:',e.message)}
