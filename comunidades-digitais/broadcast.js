@@ -4,7 +4,7 @@ const overlay=document.getElementById('overlay'),frame=document.getElementById('
 function slide(){if(B.s)frame.contentWindow?.postMessage({type:'JORNADA_SET_SLIDE',slide:B.s.slide,code:B.s.code},'*')}
 frame.addEventListener('load',slide);
 async function init(){const id=H.parseQuery('s');if(!id){error('Falta o identificador da sessão. Abra este ecrã a partir do painel do apresentador.');return;}
- try{await B.c.init();if(B.c.live)await B.c.ensureAnonymous();B.s=await B.c.getById(id);await B.c.watch('broadcast');B.c.on(t=>{if(t==='data')refresh()});await refresh();setInterval(refresh,6500);}catch(e){error(e.message)}}
+ try{await B.c.init();if(B.c.live)await B.c.ensureAnonymous();B.s=await B.c.getById(id);await B.c.watch('broadcast');B.c.on(t=>{if(t==='data')refresh()});await refresh();setInterval(refresh,2500);}catch(e){error(e.message)}}
 function error(message){overlay.classList.remove('hidden');overlay.innerHTML=`<div class="eyebrow">ERRO DE LIGAÇÃO</div><div class="tv-title">Transmissão não disponível</div><div class="tv-sub">${H.escape(message)}</div>`}
 let busy=false;
 async function refresh(){if(!B.s||busy)return;busy=true;try{B.s=await B.c.refresh();slide();await render()}catch(e){console.warn(e)}finally{busy=false}}

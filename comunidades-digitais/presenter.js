@@ -22,7 +22,7 @@ function preview(){if(!P.s)return;$('slideCount').textContent=String(P.s.slide+1
 async function setSlide(delta){if(!P.s)return;const slide=Math.max(0,Math.min(9,P.s.slide+delta));if(slide===P.s.slide)return;try{P.s=await P.c.update({slide});preview();renderGames()}catch(e){alert(e.message)}}
 function renderGames(){const active=P.s?.active_game,phase=P.s?.phase;$('gamesList').innerHTML=JORNADA_GAMES.map(g=>{
  const isOn=g.id===active;const isBusy=phase!=='lobby';
- return `<div class="item ${isOn?'active':''}"><div class="item-head"><div><b>${H.escape(g.label)} — ${H.escape(g.title)}</b><p>Slide ${String(g.slide).padStart(2,'0')} · ${H.escape(g.duration)}</p></div><button class="btn mini ${isOn?'soft':'dark'}" data-game="${g.id}" ${isBusy?'disabled':''}>${isOn?'Em curso':'Lançar ↗'}</button></div></div>`;
+ return `<div class="item ${isOn?'active':''}"><div class="item-head"><div><b>${H.escape(g.label)} — ${H.escape(g.title)}</b><p>Slide ${String(g.slide+1).padStart(2,'0')} · ${H.escape(g.duration)}</p></div><button class="btn mini ${isOn?'soft':'dark'}" data-game="${g.id}" ${isBusy?'disabled':''}>${isOn?'Em curso':'Lançar ↗'}</button></div></div>`;
  }).join('');$('gamesList').querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>startGame(b.dataset.game)));
 }
 function renderControl(){const g=H.game(P.s.active_game),phase=P.s.phase;if(!g){$('activeControl').innerHTML='Não existe nenhum jogo em curso. Selecione «Lançar» quando quiser.';return;}
